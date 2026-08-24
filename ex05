@@ -1,0 +1,76 @@
+package LinearSearch.java;
+
+import java.util.Scanner;
+
+public class Ex05Session04 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n;
+        do {
+            System.out.print("Nhập số kỹ sư (N): ");
+            n = Integer.parseInt(sc.nextLine());
+
+            if (n <= 0) {
+                System.out.println("Số lượng kỹ sư phải lớn hơn 0!");
+            }
+
+        } while (n <= 0);
+        double[] salaries = new double[n];
+        for (int i = 0; i < n; i++) {
+            System.out.printf("Lương Kỹ sư #%d: ", i);
+            salaries[i] = Double.parseDouble(sc.nextLine());
+        }
+        String originalList = "";
+        for (int i = 0; i < n; i++) {
+            originalList += salaries[i];
+            if (i < n - 1) {
+                originalList += ", ";
+            }
+        }
+        for (int i = 0; i < n - 1; i++) {
+            boolean swapped = false;
+            for (int j = 0; j < n - 1 - i; j++) {
+                if (salaries[j] < salaries[j + 1]) {
+
+                    double temp = salaries[j];
+                    salaries[j] = salaries[j + 1];
+                    salaries[j + 1] = temp;
+
+                    swapped = true;
+                }
+            }
+            if (!swapped) {
+                break;
+            }
+        }
+        String sortedList = "";
+        for (int i = 0; i < n; i++) {
+            sortedList += salaries[i];
+
+            if (i < n - 1) {
+                sortedList += ", ";
+            }
+        }
+        System.out.printf("""
+                
+                +-------------------------------------------------------+
+                |            KẾT QUẢ SẮP XẾP LƯƠNG NHÂN SỰ             |
+                +-------------------------------------------------------+
+                | Lương ban đầu:     [%s]
+                | Lương giảm dần:    [%s]
+                |-------------------------------------------------------|
+                """,
+                originalList,
+                sortedList
+        );
+        if (n >= 1) {
+            System.out.printf("| TOP 1 Thu nhập:    %.2f Triệu VNĐ%n", salaries[0]);
+        }
+        if (n >= 2) {
+            System.out.printf("| TOP 2 Thu nhập:    %.2f Triệu VNĐ%n", salaries[1]);
+        }
+        if (n >= 3) {
+            System.out.printf("| TOP 3 Thu nhập:    %.2f Triệu VNĐ%n", salaries[2]);
+        }
+        System.out.println("+-------------------------------------------------------+");
+    }
